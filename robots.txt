@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://winterexplosion-dina.github.io/test-na-vygoranie/sitemap.xml
