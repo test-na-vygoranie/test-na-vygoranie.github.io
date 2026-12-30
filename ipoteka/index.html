@@ -3,31 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ипотечный калькулятор Астана: сколько одобрит банк по доходу</title>
-<meta name="description" content="Посчитайте ежемесячный платеж и сумму ипотеки по вашему доходу. Программы 7-20-25, партнерская и рыночная ипотека, КДН 50%.">
+<title>Ипотечный калькулятор Астана: программы банков, платеж по доходу</title>
+<meta name="description" content="Ипотека в Астане: программы БЦК, Bank RBK, Halyk, Отбасы банка, Freedom. Аннуитетный и дифференцированный платеж, расчет по доходу (КДН 50%).">
 <style>
 :root{--bg:#f6f3ee;--card:#fff;--ink:#1d2433;--muted:#6b7280;--accent:#0f5e57;--accent2:#e8f2f0;--warn:#a15c00;--line:#e5e1da}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+.wrap{max-width:600px;margin:0 auto;padding:20px 14px 40px}
 h1{font-size:24px;margin:6px 0 4px}
-.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
-.tabs{display:flex;background:#ebe6de;border-radius:12px;padding:4px;margin-bottom:14px}
-.tabs button{flex:1;border:0;background:transparent;padding:10px 6px;border-radius:9px;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer}
-.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.05);margin-bottom:14px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.banks{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+.banks button{flex:0 0 auto;border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+.banks button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg{display:flex;background:#ebe6de;border-radius:12px;padding:4px;margin:0 0 12px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 6px;border-radius:9px;font-size:14.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.05);margin-bottom:12px}
+.prog{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
+.prog.on{border-color:var(--accent);background:var(--accent2)}
+.prog .t{font-weight:700;font-size:15.5px}
+.prog .m{font-size:13px;color:var(--muted);margin-top:3px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--warn);background:#fbefdc;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 label{display:block;font-size:14px;color:var(--muted);margin:12px 0 5px}
-label:first-child{margin-top:0}
-input,select{width:100%;font-size:18px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
-select{background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-gradient(135deg,#888 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px;font-size:16px}
+input{width:100%;font-size:18px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
 .row{display:flex;gap:10px}.row>div{flex:1}
 .hint{font-size:12.5px;color:var(--muted);margin-top:4px}
-.res{background:var(--accent2);border-radius:16px;padding:18px;margin-bottom:14px}
-.big{font-size:30px;font-weight:800;color:var(--accent);margin:2px 0 6px}
+.res{background:var(--accent2);border-radius:16px;padding:16px;margin-bottom:12px}
+.big{font-size:30px;font-weight:800;color:var(--accent);margin:2px 0 6px;line-height:1.15}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(15,94,87,.15);font-size:15px}
-.kv:first-of-type{border-top:0}
-.kv b{white-space:nowrap}
+.kv b{white-space:nowrap;text-align:right}
 .warn{color:var(--warn);font-size:14px;margin-top:8px}
+details{margin-top:10px;font-size:14px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
+th,td{padding:5px 4px;text-align:right;border-bottom:1px solid rgba(15,94,87,.12)}
+th:first-child,td:first-child{text-align:left}
 .cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;font-size:16px;margin:6px 0 14px}
 .note{font-size:12.5px;color:var(--muted)}
 .note p{margin:6px 0}
@@ -37,18 +47,23 @@ select{background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-g
 <body>
 <div class="wrap">
   <h1>Ипотечный калькулятор</h1>
-  <p class="sub">Астана. Узнайте, какой платеж и какую сумму ипотеки вам может одобрить банк по вашему доходу.</p>
+  <p class="sub">Астана. Программы банков, ежемесячный платеж и сумма, которую банк может одобрить по вашему доходу.</p>
 
-  <div class="tabs">
-    <button id="t1" class="on" onclick="tab(1)">По доходу</button>
-    <button id="t2" onclick="tab(2)">По квартире</button>
+  <div class="banks" id="banks"></div>
+
+  <div class="card">
+    <div id="progs"></div>
   </div>
 
   <div class="card">
+    <div class="seg">
+      <button id="m1" class="on" onclick="setMode(1)">По доходу</button>
+      <button id="m2" onclick="setMode(2)">По цене квартиры</button>
+    </div>
     <div id="byIncome">
       <label>Официальный доход семьи в месяц, ₸</label>
       <input id="inc" inputmode="numeric" value="600 000">
-      <div class="hint">Банк учитывает доход, с которого идут пенсионные отчисления.</div>
+      <div class="hint">Банк учитывает доход, с которого идут пенсионные отчисления, за последние 6 месяцев.</div>
       <label>Платежи по другим кредитам и рассрочкам в месяц, ₸</label>
       <input id="debt" inputmode="numeric" value="0">
     </div>
@@ -56,20 +71,19 @@ select{background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-g
       <label>Цена квартиры, ₸</label>
       <input id="price" inputmode="numeric" value="30 000 000">
     </div>
-    <label>Первоначальный взнос, ₸</label>
+    <label id="downLbl">Первоначальный взнос, ₸</label>
     <input id="down" inputmode="numeric" value="6 000 000">
-    <label>Программа</label>
-    <select id="prog">
-      <option value="7|25">«7-20-25»: 7%, до 25 лет (новостройка в сданном доме до 30 млн ₸)</option>
-      <option value="17.3|20">Партнерская с застройщиком: около 17,3%, 20 лет</option>
-      <option value="20.55|15">Рыночная, вторичка: около 20,55%, 15 лет</option>
-      <option value="22|20" selected>Рыночная: около 22%, 20 лет</option>
-      <option value="custom">Своя ставка и срок</option>
-    </select>
     <div class="row">
-      <div><label>Ставка, % годовых</label><input id="rate" inputmode="decimal" value="22"></div>
-      <div><label>Срок, лет</label><input id="years" inputmode="numeric" value="20"></div>
+      <div><label>Ставка, % годовых</label><input id="rate" inputmode="decimal"></div>
+      <div><label>Срок, лет</label><input id="years" inputmode="numeric"></div>
     </div>
+    <div class="hint" id="rateHint"></div>
+    <label>Вид платежа</label>
+    <div class="seg" style="margin:0">
+      <button id="p1" class="on" onclick="setPay(1)">Аннуитетный</button>
+      <button id="p2" onclick="setPay(2)">Дифференцированный</button>
+    </div>
+    <div class="hint" id="payHint"></div>
   </div>
 
   <div class="res" id="out"></div>
@@ -77,60 +91,122 @@ select{background-image:linear-gradient(45deg,transparent 50%,#888 50%),linear-g
   <a class="cta" href="https://ig.me/m/realestate__astana" target="_blank" rel="noopener">Подобрать квартиру и программу под мой бюджет</a>
 
   <div class="note">
-    <p>Расчет ориентировочный: аннуитетный платеж без страховок и комиссий. Итоговое решение, ставку и сумму определяет банк.</p>
-    <p>Правило КДН: все платежи по кредитам не должны превышать 50% дохода (требование АРРФР). Минимальный взнос по большинству программ от 20%.</p>
-    <p>Ставки ориентировочные, по открытым данным банков на декабрь 2026 (planhome.kz, bizmedia.kz). С 1 января 2027 при взносе от 30% предельная ГЭСВ по ипотеке снижается с 25% до 20% (совместное постановление АРРФР и НБРК № 101/79).</p>
-    <p>Цена квадратного метра в Астане, ноябрь 2026: вторичка 735 658 ₸, новостройки 744 511 ₸ (Бюро национальной статистики).</p>
+    <p>Расчет ориентировочный: без страховок и банковских комиссий, проценты считаются помесячно (ставка / 12). Итоговое решение, ставку, сумму и срок определяет банк. Перед сделкой условия подтверждаются в банке.</p>
+    <p>Условия программ на декабрь 2026 по данным банков, собранным profinance.kz, planhome.kz и bizmedia.kz. Ставка внутри диапазона зависит от взноса, дохода, зарплатного проекта и конкретного ЖК.</p>
+    <p>КДН: все платежи по кредитам не должны превышать 50% дохода (требование АРРФР). До подписания договора банк обязан показать графики и аннуитетным, и дифференцированным методом, заемщик выбирает сам (egov.kz). Досрочное погашение для физлиц без штрафов с 31.08.2025 (АРРФР).</p>
+    <p>С 1 января 2027 при взносе от 30% предельная ГЭСВ по ипотеке 20%, при меньшем взносе 25% (совместное постановление АРРФР № 101 и НБРК № 79 от 30.06.2026).</p>
+    <p>Средняя цена 1 м² в Астане, ноябрь 2026: вторичка 735 658 ₸, новостройки 744 511 ₸ (Бюро национальной статистики).</p>
   </div>
 </div>
 <script>
-var mode=1, M2=735658;
-function num(id){return parseFloat(String(document.getElementById(id).value).replace(/[^\d.,]/g,'').replace(',','.'))||0}
+/* r:[мин,макс] ставка; def: ставка по умолчанию; g: ГЭСВ; d: мин. взнос (доля); max: макс. сумма займа; y: макс. срок, лет; nt: примечание; st: статус */
+var B=[
+{n:"БЦК",p:[
+ {t:"#Ипотека",r:[20.55,21.85],def:20.55,g:"23,6–24,8%",d:.2,max:100e6,y:15,nt:"Готовое жилье, вторичка"},
+ {t:"#Ипотека ПЛЮС",r:[19.5,22.15],def:19.5,g:"24,2–24,8%",d:.2,max:50e6,y:15,nt:""},
+ {t:"#Ипотека ДДУ",r:[20.55,22.35],def:20.55,g:"23,6–25%",d:.2,max:80e6,y:15,nt:"Строящееся жилье по договору долевого участия"},
+ {t:"JAÑA Ипотека",r:[5,22.1],def:22.1,g:"6–24,9%",d:.2,max:100e6,y:15,nt:"Ставка зависит от ЖК-партнера, по умолчанию стоит максимальная"},
+ {t:"«7-20-25»",r:[7,7],def:7,g:"7,2%",d:.2,max:24e6,y:25,nt:"Новая квартира в сданном доме, первая продажа, до 30 млн ₸ в Астане, один раз в жизни, при наличии лимита у банка"}
+]},
+{n:"Bank RBK",p:[
+ {t:"Нужный кредит — Ипотека",r:[22,22.4],def:22,g:"24,66–25%",d:.3,max:75e6,y:15,nt:"Первичка и вторичка. Взнос от 30%, при косвенном подтверждении дохода от 40%. Сумма от 2 млн ₸, срок от 5 лет"},
+ {t:"Ипотека с застройщиками-партнерами",r:[1.6,19.8],def:19.8,g:"1,61–25%",d:.2,max:75e6,y:15,nt:"Ставка зависит от ЖК, срока и взноса, по умолчанию стоит максимальная"},
+ {t:"«7-20-25»",r:[7,7],def:7,g:"7,23–7,3%",d:.2,max:24e6,y:25,st:"прием заявок приостановлен",nt:"Новая квартира в сданном доме, до 30 млн ₸ в Астане"}
+]},
+{n:"Halyk (Народный)",p:[
+ {t:"Цифровая ипотека с комиссией",r:[19.5,22.5],def:19.5,g:"21,59–25%",d:.2,max:0,y:20,nt:"Комиссия входит в ГЭСВ, калькулятор ее не учитывает"},
+ {t:"Цифровая ипотека без комиссии",r:[22,24],def:22,g:"24,32–25%",d:.2,max:0,y:20,nt:""},
+ {t:"Строящееся жилье от партнера",r:[0.1,18.25],def:17.3,g:"0,1–19,85%",d:.2,max:0,y:20,nt:"Например, с BI Group: 17,3% на 20 лет при взносе 20% (planhome.kz). Низкие ставки от 0,1% действуют короткий срок"},
+ {t:"«7-20-25»",r:[7,7],def:7,g:"7,24–7,8%",d:.2,max:24e6,y:25,nt:"Новая квартира в сданном доме, до 30 млн ₸ в Астане, при наличии лимита"}
+]},
+{n:"Отбасы банк",p:[
+ {t:"Жилищный заем",r:[3.5,5],def:5,dy:6,g:"3,54–6,95%",d:.5,max:100e6,y:25,nt:"Нужен вклад от 3 лет, накопления от 50% и оценочный показатель от 16. Чем выше показатель, тем ниже ставка и дольше срок: ОП 16 = 5% на 6 лет, ОП от 48 = 3,5% на 14 лет, ОП от 74 = до 25 лет"},
+ {t:"Промежуточный заем",r:[8.5,8.5],def:8.5,g:"8,91–9,54%",d:.5,max:200e6,y:25,nt:"Без 3 лет ожидания: на вкладе 50% цены, оценочный показатель от 5"},
+ {t:"«Наурыз»",r:[7,9],def:9,g:"7,1–13%",d:.1,max:36e6,y:19,st:"прием заявок приостановлен",nt:"Первый этап 9%, затем перевод в жилищный заем. Взнос от 10% для квартиры с чистовой отделкой, иначе от 20%"},
+ {t:"«Наурыз Әскери»",r:[9,9],def:9,g:"9,75–10,4%",d:0,max:80e6,y:19,nt:"Для военнослужащих"},
+ {t:"Зеленая ипотека",r:[12.5,12.5],def:12.5,g:"13,3–18,1%",d:.2,max:50e6,y:25,nt:"Энергоэффективное жилье"},
+ {t:"«Бақытты отбасы» (2-10-20)",r:[2,2],def:2,g:"2,01–2,11%",d:.1,max:15e6,y:20,nt:"Для очередников на жилье из социально уязвимых категорий"}
+]},
+{n:"Freedom",p:[
+ {t:"Цифровая ипотека: новостройки",r:[22,22],def:22,g:"24,36–24,72%",d:.2,max:70e6,y:20,nt:"Срок от 5 лет"},
+ {t:"Цифровая ипотека: вторичка",r:[22,22],def:22,g:"24,36–24,72%",d:.2,max:70e6,y:20,nt:"Срок от 5 лет"},
+ {t:"«7-20-25»",r:[7,7],def:7,g:"7,22–7,87%",d:.2,max:24e6,y:25,nt:"Новая квартира в сданном доме, до 30 млн ₸ в Астане, при наличии лимита"}
+]}];
+var bi=0,pi=0,mode=1,ptype=1,M2=735658;
+function $(id){return document.getElementById(id)}
+function num(id){return parseFloat(String($(id).value).replace(/\s/g,'').replace(',','.'))||0}
 function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
 function mln(n){return (Math.round(n/100000)/10).toString().replace('.',',')+' млн ₸'}
-function pay(L,r,y){var i=r/1200,n=y*12;return i?L*i/(1-Math.pow(1+i,-n)):L/n}
-function loanFor(P,r,y){var i=r/1200,n=y*12;return i?P*(1-Math.pow(1+i,-n))/i:P*n}
-function tab(m){mode=m;document.getElementById('t1').className=m==1?'on':'';document.getElementById('t2').className=m==2?'on':'';
- document.getElementById('byIncome').className=m==1?'':'hide';document.getElementById('byFlat').className=m==2?'':'hide';calc()}
+function pct(x){return String(x).replace('.',',')}
+function range(p){return p.r[0]==p.r[1]?pct(p.r[0])+'%':pct(p.r[0])+'–'+pct(p.r[1])+'%'}
+function ann(L,i,n){return i?L*i/(1-Math.pow(1+i,-n)):L/n}
+function annLoan(P,i,n){return i?P*(1-Math.pow(1+i,-n))/i:P*n}
+function drawBanks(){$('banks').innerHTML=B.map(function(b,k){return '<button class="'+(k==bi?'on':'')+'" onclick="selBank('+k+')">'+b.n+'</button>'}).join('')}
+function drawProgs(){$('progs').innerHTML=B[bi].p.map(function(p,k){
+ return '<div class="prog'+(k==pi?' on':'')+'" onclick="selProg('+k+')"><div class="t">'+p.t+(p.st?'<span class="tag">'+p.st+'</span>':'')+'</div>'
+ +'<div class="m">Ставка '+range(p)+' · ГЭСВ '+p.g+' · взнос '+(p.d?'от '+Math.round(p.d*100)+'%':'от 0%')+' · до '+p.y+' лет'+(p.max?' · до '+mln(p.max):'')+'</div>'
+ +(p.nt?'<div class="m">'+p.nt+'</div>':'')+'</div>'}).join('')}
+function selBank(k){bi=k;pi=0;drawBanks();drawProgs();applyProg()}
+function selProg(k){pi=k;drawProgs();applyProg()}
+function applyProg(){var p=B[bi].p[pi];$('rate').value=pct(p.def);$('years').value=p.dy||p.y;calc()}
+function setMode(m){mode=m;$('m1').className=m==1?'on':'';$('m2').className=m==2?'on':'';$('byIncome').className=m==1?'':'hide';$('byFlat').className=m==2?'':'hide';calc()}
+function setPay(t){ptype=t;$('p1').className=t==1?'on':'';$('p2').className=t==2?'on':'';calc()}
 function kv(a,b){return '<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>'}
+function schedule(L,i,n){var rows=[],bal=L,P=ann(L,i,n),pr=L/n,y={pay:0,pri:0,int:0};
+ for(var m=1;m<=n;m++){var it=bal*i,pp,pay;if(ptype==1){pay=P;pp=P-it}else{pp=pr;pay=pr+it}
+  if(m==n){pp=bal;pay=pp+it}bal-=pp;y.pay+=pay;y.pri+=pp;y.int+=it;
+  if(m%12==0||m==n){rows.push([Math.ceil(m/12),y.pay,y.pri,y.int,Math.max(bal,0)]);y={pay:0,pri:0,int:0}}}
+ return rows}
 function calc(){
- var r=num('rate'),y=num('years'),d=num('down'),h='';
- if(!r&&r!==0||!y){document.getElementById('out').innerHTML='Заполните ставку и срок';return}
+ var p=B[bi].p[pi],r=num('rate'),yrs=num('years'),d=num('down'),i=r/1200,n=Math.round(yrs*12),h='',w=[];
+ $('downLbl').textContent=p.d==.5?'Накопления на вкладе (идут во взнос), ₸':'Первоначальный взнос, ₸';
+ $('rateHint').textContent='Диапазон ставки по программе: '+range(p)+'. Максимальный срок: '+p.y+' лет.';
+ $('payHint').textContent=ptype==1?'Аннуитетный: одинаковый платеж весь срок. В первые годы большая часть платежа уходит на проценты.':'Дифференцированный: основной долг гасится равными частями, платеж каждый месяц уменьшается, переплата меньше. Первый платеж самый большой.';
+ if(!n||r<0){$('out').innerHTML='Заполните ставку и срок';return}
+ if(r<p.r[0]||r>p.r[1])w.push('Ставка вне диапазона программы ('+range(p)+').');
+ if(yrs>p.y)w.push('Максимальный срок по программе '+p.y+' лет.');
+ var L,price;
  if(mode==1){
   var inc=num('inc'),debt=num('debt'),P=inc*0.5-debt;
-  if(P<=0){h='<div>Сейчас платежи по кредитам уже занимают 50% дохода или больше, банк откажет в ипотеке. Сначала стоит снизить долговую нагрузку.</div>'}
-  else{
-   var L=loanFor(P,r,y),price=L+d,maxBy20=d/0.2,lim=Math.min(price,maxBy20);
-   h='<div>Максимальный ежемесячный платеж</div><div class="big">'+fmt(P)+'</div>'
-    +kv('Сумма ипотеки до',mln(L))
-    +kv('Квартира с вашим взносом до',mln(lim))
-    +kv('Это примерно в Астане',Math.round(lim/M2)+' м² (вторичка)')
-    +kv('Переплата за весь срок',mln(P*y*12-L));
-   if(maxBy20<price)h+='<div class="warn">Доход позволяет больше, но взнос должен быть от 20% цены. С взносом '+mln(d)+' квартира до '+mln(maxBy20)+'.</div>';
-   if(r==7&&lim>30000000)h+='<div class="warn">По «7-20-25» цена квартиры не выше 30 млн ₸.</div>';
-   h+='<div class="hint" style="margin-top:8px">Это предел банка. Комфортный платеж обычно ниже: оставьте запас на жизнь и непредвиденные расходы.</div>';
-  }
+  if(P<=0){$('out').innerHTML='<div>Платежи по кредитам уже занимают 50% дохода или больше. По правилу КДН банк откажет в ипотеке, сначала нужно снизить долговую нагрузку.</div>';return}
+  L=ptype==1?annLoan(P,i,n):P/(1/n+i);
+  var lim=[];
+  if(p.max&&L>p.max){L=p.max;lim.push('лимит программы '+mln(p.max))}
+  if(p.d>0&&d/p.d-d<L){L=d/p.d-d;lim.push('взнос должен быть от '+Math.round(p.d*100)+'% цены')}
+  price=L+d;
+  if(/7-20-25/.test(p.t)&&price>30e6){L=Math.max(30e6-d,0);price=L+d;lim.push('по «7-20-25» квартира до 30 млн ₸')}
+  var Pm=ptype==1?ann(L,i,n):L/n+L*i;
+  h='<div>Максимальная сумма ипотеки</div><div class="big">'+mln(L)+'</div>'
+   +kv('Квартира с вашим взносом до',mln(price))
+   +kv('Это примерно в Астане',Math.round(price/M2)+' м² (вторичка)')
+   +kv(ptype==1?'Ежемесячный платеж':'Первый платеж (самый большой)',fmt(Pm))
+   +kv('Предел платежей по КДН (50% дохода)',fmt(inc*0.5));
+  if(lim.length)w.push('Доход позволяет больше, сумму ограничивает: '+lim.join('; ')+'.');
  }else{
-  var pr=num('price'),L2=pr-d;
-  if(L2<=0){h='<div>Взнос покрывает всю стоимость, ипотека не нужна.</div>'}
-  else{
-   var P2=pay(L2,r,y);
-   h='<div>Ежемесячный платеж</div><div class="big">'+fmt(P2)+'</div>'
-    +kv('Сумма ипотеки',mln(L2))
-    +kv('Нужный официальный доход семьи от',fmt(P2/0.5))
-    +kv('Переплата за весь срок',mln(P2*y*12-L2))
-    +kv('Всего отдадите банку',mln(P2*y*12));
-   if(d<pr*0.2)h+='<div class="warn">Взнос меньше 20% цены. Большинство программ требуют от 20%: это '+mln(pr*0.2)+'.</div>';
-   if(r==7&&pr>30000000)h+='<div class="warn">По «7-20-25» цена квартиры не выше 30 млн ₸.</div>';
-  }
+  price=num('price');L=price-d;
+  if(L<=0){$('out').innerHTML='<div>Взнос покрывает всю стоимость, ипотека не нужна.</div>';return}
+  if(p.d>0&&d<price*p.d)w.push('Взнос меньше минимального: нужно от '+Math.round(p.d*100)+'%, это '+mln(price*p.d)+'.');
+  if(p.max&&L>p.max)w.push('Сумма займа больше лимита программы ('+mln(p.max)+').');
+  if(/7-20-25/.test(p.t)&&price>30e6)w.push('По «7-20-25» цена квартиры в Астане не выше 30 млн ₸.');
+  var P1=ptype==1?ann(L,i,n):L/n+L*i;
+  h='<div>'+(ptype==1?'Ежемесячный платеж':'Первый платеж (самый большой)')+'</div><div class="big">'+fmt(P1)+'</div>'
+   +kv('Сумма ипотеки',mln(L))
+   +(ptype==2?kv('Последний платеж',fmt(L/n+L/n*i)):'')
+   +kv('Нужный официальный доход семьи от',fmt(P1/0.5));
  }
- document.getElementById('out').innerHTML=h;
+ var tot=ptype==1?ann(L,i,n)*n:L+L*i*(n+1)/2;
+ h+=kv('Переплата за весь срок',mln(tot-L))+kv('Всего отдадите банку',mln(tot));
+ if(p.st)w.unshift('Сейчас по этой программе '+p.st+'.');
+ if(w.length)h+='<div class="warn">'+w.join('<br>')+'</div>';
+ if(mode==1)h+='<div class="hint" style="margin-top:8px">Это предел банка. Комфортный платеж обычно ниже: оставьте запас на жизнь и непредвиденные расходы.</div>';
+ var rows=schedule(L,i,n);
+ h+='<details><summary>График платежей по годам</summary><table><tr><th>Год</th><th>Платежи</th><th>Долг</th><th>Проценты</th><th>Остаток</th></tr>'
+  +rows.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+mln(x[1])+'</td><td>'+mln(x[2])+'</td><td>'+mln(x[3])+'</td><td>'+mln(x[4])+'</td></tr>'}).join('')+'</table></details>';
+ $('out').innerHTML=h;
 }
-document.getElementById('prog').addEventListener('change',function(){var v=this.value;if(v!='custom'){var p=v.split('|');document.getElementById('rate').value=p[0].replace('.',',');document.getElementById('years').value=p[1]}calc()});
-['inc','debt','price','down','rate','years'].forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',function(){
- if(['inc','debt','price','down'].indexOf(id)>=0){var v=e.value.replace(/\D/g,'');e.value=v?v.replace(/\B(?=(\d{3})+(?!\d))/g,' '):''}
- if(id=='rate'||id=='years')document.getElementById('prog').value='custom';calc()})});
-calc();
+['inc','debt','price','down'].forEach(function(id){var e=$(id);e.addEventListener('input',function(){var v=e.value.replace(/\D/g,'');e.value=v?v.replace(/\B(?=(\d{3})+(?!\d))/g,' '):'';calc()})});
+['rate','years'].forEach(function(id){$(id).addEventListener('input',calc)});
+drawBanks();drawProgs();applyProg();
 </script>
 </body>
 </html>
